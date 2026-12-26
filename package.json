@@ -1,0 +1,19 @@
+{
+  "name": "tokoberas-api",
+  "version": "1.0.0",
+  "description": "REST API Toko Beras (Node.js + Express + Sequelize + MySQL XAMPP)",
+  "main": "index.js",
+  "scripts": { "start": "nodemon index.js", "serve": "node index.js", "seed": "node seed.js" },
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "dotenv": "^17.2.0",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.2",
+    "mysql2": "^3.14.0",
+    "sequelize": "^6.37.7"
+  },
+  "devDependencies": { "nodemon": "^3.1.10", "sequelize-cli": "^6.6.3" }
+}
