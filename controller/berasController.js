@@ -113,4 +113,20 @@ async function deleteBeras(req, res) {                             // REQ-INV-08
   }
 }
 
+async function uploadFoto(req, res) {                              // REQ-INV-10
+  const hapus = (p) => p && fs.unlink(p, () => {});
+  try {
+    if (!req.file) return fail(res, 400, "File foto wajib diunggah.");
+    const b = await RiceItem.findByPk(req.params.id);
+    if (!b) { hapus(req.file.path); return fail(res, 404, "Beras tidak ditemukan."); }
+    const lama = b.foto_path && path.join(__dirname, "..", b.foto_path);
+    await b.update({ foto_path: "uploads/" + req.file.filename });
+    hapus(lama);
+    return ok(res, { foto_path: b.foto_path }, "Foto disimpan.");
+  } catch (err) {
+    hapus(req.file && req.file.path);
+    return handleError(res, err);
+  }
+}
 
+module.exports = { getAllBeras, getBerasById, createBeras, updateBeras, deleteBeras, uploadFoto };
